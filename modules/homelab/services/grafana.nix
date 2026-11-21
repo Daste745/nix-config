@@ -36,6 +36,19 @@ let
       };
     }
     {
+      name = "smartctl.json";
+      # HACK: Replace `${DS_PROMETHEUS}` placeholders with `victoriametrics`
+      path = pkgs.runCommand "smartctl.json" { } ''
+        sed -E 's/\$\{DS_[A-Z0-9_]+\}/victoriametrics/g' ${
+          grafanaDashboard {
+            id = 22604;
+            rev = 4;
+            hash = "sha256-ah36BdFIcaprUz39hRzuYVzfp3diEBckmalMaOls5kY=";
+          }
+        } > $out
+      '';
+    }
+    {
       name = "victoriametrics.json";
       path = grafanaDashboard {
         id = 10229;
