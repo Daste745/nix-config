@@ -29,7 +29,6 @@
   services.tailscale = {
     useRoutingFeatures = "both";
     extraUpFlags = lib.mkForce [
-      "--accept-routes"
       "--advertise-exit-node"
       "--advertise-routes=192.168.1.110/32"
     ];

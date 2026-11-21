@@ -2,6 +2,7 @@
   services.tailscale = {
     enable = true;
     extraUpFlags = [
+      # TODO)) Don't add this on servers
       "--accept-routes"
     ];
   };
