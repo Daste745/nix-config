@@ -24,6 +24,7 @@ in
 
     services.victoriametrics = {
       enable = true;
+      listenAddress = "127.0.0.1:8428";
       basicAuthUsername = "admin";
       basicAuthPasswordFile = config.age.secrets.victoriametrics-password.path;
       retentionPeriod = "1"; # 1 month
