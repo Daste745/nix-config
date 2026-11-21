@@ -51,6 +51,17 @@ in
             ];
           }
           {
+            job_name = "smartctl";
+            static_configs = [
+              {
+                targets = [ "192.168.1.100:9633" ];
+                labels = {
+                  instance = "truenas";
+                };
+              }
+            ];
+          }
+          {
             job_name = "victoriametrics";
             static_configs = [
               {
