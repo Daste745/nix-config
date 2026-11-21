@@ -49,6 +49,20 @@ let
       '';
     }
     {
+      name = "nut.json";
+      # HACK: Replace hardcoded `prometheus` datasource uid with `victoriametrics`
+      path = pkgs.runCommand "nut.json" { nativeBuildInputs = [ pkgs.jq ]; } ''
+        jq '(.. | objects | select(.type? == "prometheus" and has("uid")) | .uid) = "victoriametrics"
+            | .id = null' ${
+              grafanaDashboard {
+                id = 19308;
+                rev = 4;
+                hash = "sha256-t6dXRo3EWWvYZosS9VmkC/oPGoEkUNDB4DHeBAW2/AQ=";
+              }
+            } > $out
+      '';
+    }
+    {
       name = "victoriametrics.json";
       path = grafanaDashboard {
         id = 10229;
