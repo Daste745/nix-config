@@ -36,4 +36,8 @@ in
     keys.bootstrap
     keys.system.gleba
   ];
+  "truenas-nut-password.age".publicKeys = [
+    keys.bootstrap
+    keys.system.gleba
+  ];
 }

@@ -61,6 +61,17 @@ in
             ];
           }
           {
+            job_name = "nut";
+            metrics_path = "/ups_metrics";
+            params.ups = [ "ups" ];
+            static_configs = [
+              {
+                targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.nut.port}" ];
+                labels.instance = "ups-eaton3s550";
+              }
+            ];
+          }
+          {
             job_name = "victoriametrics";
             static_configs = [
               {
@@ -133,12 +144,30 @@ in
       maxInterval = "300s";
     };
 
+    # TODO)) Move to a separate module when needed on more hosts
+    services.prometheus.exporters.nut = {
+      enable = true;
+      listenAddress = "127.0.0.1";
+      nutServer = truenas;
+      nutUser = "upsmon";
+      passwordPath = "/run/credentials/prometheus-nut-exporter.service/password";
+    };
+
     systemd.services.victoriametrics.unitConfig.RequiresMountFor = [
       "/var/lib/private/victoriametrics"
     ];
 
-    age.secrets.victoriametrics-password = {
-      file = ../../../secrets/victoriametrics-password.age;
+    systemd.services.prometheus-nut-exporter.serviceConfig.LoadCredential = [
+      "password:${config.age.secrets.truenas-nut-password.path}"
+    ];
+
+    age.secrets = {
+      victoriametrics-password = {
+        file = ../../../secrets/victoriametrics-password.age;
+      };
+      truenas-nut-password = {
+        file = ../../../secrets/truenas-nut-password.age;
+      };
     };
 
     services.caddy.virtualHosts.${domain}.extraConfig = ''

@@ -34,6 +34,8 @@
     ];
   };
 
+  # TODO)) Shut down on UPS low power (see modules/homelab/services/victoriametrics -> UPS)
+
   homelab.proxy.enable = true;
   homelab.services = {
     whoami.enable = true;
