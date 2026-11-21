@@ -146,7 +146,8 @@ in
           providers = [
             {
               name = "nix";
-              disableDeletion = true;
+              # Delete orphaned dashboards from this provider
+              disableDeletion = false;
               allowUiUpdates = false;
               options.path = dashboards;
             }
