@@ -42,6 +42,12 @@ in
                   instance = config.networking.hostName;
                 };
               }
+              {
+                targets = [ "192.168.1.100:9100" ];
+                labels = {
+                  instance = "truenas";
+                };
+              }
             ];
           }
           {
