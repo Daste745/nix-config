@@ -7,6 +7,7 @@ let
   name = "victoriametrics";
   cfg = config.homelab.services.${name};
   domain = "metrics.kdng.net";
+  truenas = "192.168.1.100";
 in
 {
   options.homelab.services.${name} = {
@@ -38,15 +39,11 @@ in
             static_configs = [
               {
                 targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.node.port}" ];
-                labels = {
-                  instance = config.networking.hostName;
-                };
+                labels.instance = config.networking.hostName;
               }
               {
-                targets = [ "192.168.1.100:9100" ];
-                labels = {
-                  instance = "truenas";
-                };
+                targets = [ "${truenas}:9100" ];
+                labels.instance = "truenas";
               }
             ];
           }
@@ -54,10 +51,12 @@ in
             job_name = "smartctl";
             static_configs = [
               {
-                targets = [ "192.168.1.100:9633" ];
-                labels = {
-                  instance = "truenas";
-                };
+                targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.smartctl.port}" ];
+                labels.instance = config.networking.hostName;
+              }
+              {
+                targets = [ "${truenas}:9633" ];
+                labels.instance = "truenas";
               }
             ];
           }
@@ -66,9 +65,7 @@ in
             static_configs = [
               {
                 targets = [ "127.0.0.1:8428" ];
-                labels = {
-                  instance = config.networking.hostName;
-                };
+                labels.instance = config.networking.hostName;
               }
             ];
             basic_auth = {
@@ -93,9 +90,7 @@ in
             static_configs = [
               {
                 targets = [ "127.0.0.1:9428" ];
-                labels = {
-                  instance = config.networking.hostName;
-                };
+                labels.instance = config.networking.hostName;
               }
             ];
             metric_relabel_configs = [
@@ -116,9 +111,7 @@ in
             static_configs = [
               {
                 targets = [ "127.0.0.1:2019" ];
-                labels = {
-                  instance = config.networking.hostName;
-                };
+                labels.instance = config.networking.hostName;
               }
             ];
           }
@@ -131,6 +124,13 @@ in
       enable = true;
       listenAddress = "127.0.0.1";
       enabledCollectors = [ "systemd" ];
+    };
+
+    # TODO)) Move to a separate module when needed on more hosts
+    services.prometheus.exporters.smartctl = {
+      enable = true;
+      listenAddress = "127.0.0.1";
+      maxInterval = "300s";
     };
 
     systemd.services.victoriametrics.unitConfig.RequiresMountFor = [
