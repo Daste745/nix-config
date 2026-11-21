@@ -50,6 +50,7 @@ let
     }
     {
       name = "nut.json";
+      # TODO)) Fix "Input Voltage", "Power", "Power [1m]", "Battery Voltage [1m]" and "Input Voltage [1m]"
       # HACK: Replace hardcoded `prometheus` datasource uid with `victoriametrics`
       path = pkgs.runCommand "nut.json" { nativeBuildInputs = [ pkgs.jq ]; } ''
         jq '(.. | objects | select(.type? == "prometheus" and has("uid")) | .uid) = "victoriametrics"

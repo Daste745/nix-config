@@ -151,6 +151,18 @@ in
       nutServer = truenas;
       nutUser = "upsmon";
       passwordPath = "/run/credentials/prometheus-nut-exporter.service/password";
+      nutVariables = [
+        "battery.charge"
+        "battery.charge.low"
+        "battery.charge.warning"
+        "battery.runtime"
+        "output.voltage"
+        "ups.load"
+        "ups.power.nominal"
+        "ups.realpower"
+        "ups.status"
+        "ups.beeper.status"
+      ];
     };
 
     systemd.services.victoriametrics.unitConfig.RequiresMountFor = [
