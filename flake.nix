@@ -17,7 +17,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nh = {
-      url = "github:nix-community/nh/v4.5.0";
+      url = "github:nix-community/nh/v4.5.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rom = {
