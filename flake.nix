@@ -17,11 +17,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nh = {
-      url = "github:nix-community/nh/v4.5.1";
+      url = "github:nix-community/nh/v4.5.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     rom = {
-      url = "github:manic-systems/rom/v0.6.1";
+      url = "github:manic-systems/rom/v0.6.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dix-tui = {

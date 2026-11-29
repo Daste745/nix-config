@@ -121,16 +121,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795797340,
-        "narHash": "sha256-OMbnPuFzKXbkzn4mHXH+ILLHcmerzMC0dKeG4cxbtlE=",
+        "lastModified": 1795902528,
+        "narHash": "sha256-pcukQMZ+dkuwoH5hC7hcU6wPYeHFxd5tjyoZXUYR/WQ=",
         "owner": "nix-community",
         "repo": "nh",
-        "rev": "82d083f4cb110a3420eb550d370a0c222e2c55cc",
+        "rev": "69abbc2cd44609b649fbf00d6c387f4f7fc56c94",
         "type": "github"
       },
       "original": {
         "owner": "nix-community",
-        "ref": "v4.5.1",
+        "ref": "v4.5.2",
         "repo": "nh",
         "type": "github"
       }
@@ -233,16 +233,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1794825357,
-        "narHash": "sha256-KRYqHqIOlfcpkxDTQJT7FDlmNpucexRlgWF24AvajuI=",
+        "lastModified": 1795896927,
+        "narHash": "sha256-NbXo/IRrHKsDzfx4LcuAknl8yE0bQgaKy6PurVjDd7M=",
         "owner": "manic-systems",
         "repo": "rom",
-        "rev": "243f994c06a760e1efdbed632306c7ea5e82c212",
+        "rev": "398ad164053e493a45d0e8e20632e155d2ef7b28",
         "type": "github"
       },
       "original": {
         "owner": "manic-systems",
-        "ref": "v0.6.1",
+        "ref": "v0.6.2",
         "repo": "rom",
         "type": "github"
       }
