@@ -7,13 +7,7 @@
 }:
 let
   system = pkgs.stdenv.hostPlatform.system;
-  # FIXME)) Fix version mismatch upstream
-  ulauncher = inputs.ulauncher.packages.${system}.ulauncher6.overrideAttrs (
-    final: prev: {
-      version = "6.0.0b33";
-      __intentionallyOverridingVersion = true;
-    }
-  );
+  ulauncher = inputs.ulauncher.packages.${system}.ulauncher6;
   mkOutOfStoreSymlink = config.lib.file.mkOutOfStoreSymlink;
 in
 {

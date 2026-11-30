@@ -271,11 +271,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1785101864,
-        "narHash": "sha256-+iLaa0GIE4VA+Y9XYCEWasEefmVgkdhrtoQjDtSOcpc=",
+        "lastModified": 1792623600,
+        "narHash": "sha256-VKpN0lJccSOMKUnPs2S/vZYkW8CGzgJQlGK5ahGVpRo=",
         "owner": "Ulauncher",
         "repo": "Ulauncher",
-        "rev": "52e7714daff7b59461950267cab5667b8b2df3ec",
+        "rev": "d235f0be317a1682349a14e0b22813437b0b4e93",
         "type": "github"
       },
       "original": {

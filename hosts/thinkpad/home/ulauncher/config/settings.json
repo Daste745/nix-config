@@ -13,7 +13,6 @@
   "max_recent_apps": 8,
   "raise_if_started": false,
   "render_on_screen": "mouse-pointer-monitor",
-  "show_recent_apps": "5",
   "show_tray_icon": false,
   "theme_name": "dark",
   "tray_icon_name": "ulauncher-indicator-symbolic",
