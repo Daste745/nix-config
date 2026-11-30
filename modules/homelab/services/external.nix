@@ -30,6 +30,12 @@
       url = "paperless.kdng.net";
       category = "Services";
     };
+    miniflux = {
+      title = "Miniflux";
+      icon = "di:miniflux";
+      url = "rss.kdng.net";
+      category = "Services";
+    };
 
     truenas = {
       title = "TrueNAS";
