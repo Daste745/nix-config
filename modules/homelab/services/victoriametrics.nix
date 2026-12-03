@@ -8,6 +8,7 @@ let
   cfg = config.homelab.services.${name};
   domain = "metrics.kdng.net";
   truenas = "192.168.1.100";
+  mkHosting = "100.119.199.34";
 in
 {
   options.homelab.services.${name} = {
@@ -44,6 +45,10 @@ in
               {
                 targets = [ "${truenas}:9100" ];
                 labels.instance = "truenas";
+              }
+              {
+                targets = [ "${mkHosting}:9100" ];
+                labels.instance = "mk-hosting";
               }
             ];
           }
@@ -123,6 +128,10 @@ in
               {
                 targets = [ "127.0.0.1:2019" ];
                 labels.instance = config.networking.hostName;
+              }
+              {
+                targets = [ "${mkHosting}:9180" ];
+                labels.instance = "mk-hosting";
               }
             ];
           }
