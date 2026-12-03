@@ -24,7 +24,7 @@ in
 
     services.victorialogs = {
       enable = true;
-      listenAddress = "127.0.0.1:9428";
+      listenAddress = ":9428";
       # TODO)) Setup auth via caddy
       extraOptions = [
         "-retentionPeriod=30d"
