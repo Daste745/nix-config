@@ -27,6 +27,7 @@ in
     nixfmt
     nixfmt-tree
     inputs.rom.packages.${system}.default
+    gh
     nix-tree
     comma
     dix
