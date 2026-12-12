@@ -82,4 +82,8 @@ pkgs.linkFarm "grafana-dashboards" [
       } > $out
     '';
   }
+  {
+    name = "ssh.json";
+    path = ./ssh.json;
+  }
 ]
