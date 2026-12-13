@@ -57,9 +57,10 @@
   };
 
   outputs =
-    inputs@{ self, ... }:
+    inputs@{ self, nixpkgs, ... }:
     let
-      inherit (inputs.nixpkgs) lib;
+      inherit (nixpkgs) lib;
+      inherit (lib) genAttrs getExe;
       packages = import ./pkgs inputs;
       util = import ./util.nix (
         inputs
@@ -67,6 +68,13 @@
           inherit packages;
         }
       );
+
+      supportedSystems = [
+        "aarch64-darwin"
+        "x86_64-linux"
+      ];
+      pkgsFor = system: nixpkgs.legacyPackages.${system};
+      eachSystem = f: genAttrs supportedSystems (system: f (pkgsFor system));
     in
     {
       nixosConfigurations = {
@@ -93,11 +101,16 @@
         };
       };
 
-      # nix run .#<name>
+      devShells = eachSystem (pkgs: {
+        review = pkgs.mkShell {
+          packages = [ pkgs.nixpkgs-reviewFull ];
+        };
+      });
+
       apps."x86_64-linux" = {
         thinkpad-vm = {
           type = "app";
-          program = lib.getExe self.nixosConfigurations.thinkpad.config.system.build.vm;
+          program = getExe self.nixosConfigurations.thinkpad.config.system.build.vm;
           meta.description = "VM with the thinkpad host's configuration";
         };
       };
