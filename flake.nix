@@ -24,6 +24,10 @@
       url = "github:manic-systems/rom/v0.6.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nib = {
+      url = "github:manic-systems/nib";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     dix-tui = {
       url = "github:daste745/dix-tui";
       inputs.nixpkgs.follows = "nixpkgs";

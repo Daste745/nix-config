@@ -20,6 +20,21 @@
         "type": "github"
       }
     },
+    "crane": {
+      "locked": {
+        "lastModified": 1796168165,
+        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -58,6 +73,28 @@
       "original": {
         "owner": "daste745",
         "repo": "dix-tui",
+        "type": "github"
+      }
+    },
+    "fenix": {
+      "inputs": {
+        "nixpkgs": [
+          "nib",
+          "nixpkgs"
+        ],
+        "rust-analyzer-src": "rust-analyzer-src"
+      },
+      "locked": {
+        "lastModified": 1797112326,
+        "narHash": "sha256-0ncpjIJXktcXMzmo7vffIra7C3X6xG5gl9mcfq9o7Yk=",
+        "owner": "nix-community",
+        "repo": "fenix",
+        "rev": "2d8b7ddf13dbde7c672784fb3dc9dce9f7adf9a7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "fenix",
         "type": "github"
       }
     },
@@ -132,6 +169,28 @@
         "owner": "nix-community",
         "ref": "v4.5.2",
         "repo": "nh",
+        "type": "github"
+      }
+    },
+    "nib": {
+      "inputs": {
+        "crane": "crane",
+        "fenix": "fenix",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797202609,
+        "narHash": "sha256-rWTTQtxgk8kB+7BeYElLio/6CmuhqugjLoedk3zi4+M=",
+        "owner": "manic-systems",
+        "repo": "nib",
+        "rev": "580ff2725ee717e6b0b59245aff89f0d4bbfeadc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "manic-systems",
+        "repo": "nib",
         "type": "github"
       }
     },
@@ -254,6 +313,7 @@
         "dix-tui": "dix-tui",
         "home-manager": "home-manager",
         "nh": "nh",
+        "nib": "nib",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",
         "nixos-wsl": "nixos-wsl",
@@ -261,6 +321,23 @@
         "rom": "rom",
         "ulauncher": "ulauncher",
         "zen-browser": "zen-browser"
+      }
+    },
+    "rust-analyzer-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796950381,
+        "narHash": "sha256-BbR8+M4xH/fu1OZJQW9wHql+CHuAbvLMK/ha11Y3keE=",
+        "owner": "rust-lang",
+        "repo": "rust-analyzer",
+        "rev": "271bcc0ad9d89541511fbd9288e8a613b53bafc5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rust-lang",
+        "ref": "nightly",
+        "repo": "rust-analyzer",
+        "type": "github"
       }
     },
     "ulauncher": {

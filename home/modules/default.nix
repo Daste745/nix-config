@@ -24,6 +24,7 @@ in
     xdg-utils
     nixd
     nil
+    inputs.nib.packages.${system}.default
     nixfmt
     nixfmt-tree
     inputs.rom.packages.${system}.default
