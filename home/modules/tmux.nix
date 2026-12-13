@@ -7,6 +7,7 @@
     mouse = true;
     clock24 = true;
     escapeTime = 0;
+    terminal = "tmux-256color";
     keyMode = "vi";
     customPaneNavigationAndResize = true;
     plugins = with pkgs.tmuxPlugins; [
