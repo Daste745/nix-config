@@ -57,9 +57,9 @@
   };
 
   outputs =
-    inputs:
+    inputs@{ self, ... }:
     let
-      lib = inputs.nixpkgs.lib;
+      inherit (inputs.nixpkgs) lib;
       packages = import ./pkgs inputs;
       util = import ./util.nix (
         inputs
@@ -68,7 +68,7 @@
         }
       );
     in
-    rec {
+    {
       nixosConfigurations = {
         nauvis = util.mkNixosConfiguration "nauvis" {
           extraModules = [
@@ -97,7 +97,7 @@
       apps."x86_64-linux" = {
         thinkpad-vm = {
           type = "app";
-          program = lib.getExe nixosConfigurations.thinkpad.config.system.build.vm;
+          program = lib.getExe self.nixosConfigurations.thinkpad.config.system.build.vm;
           meta.description = "VM with the thinkpad host's configuration";
         };
       };
