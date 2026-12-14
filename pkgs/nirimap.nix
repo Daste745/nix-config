@@ -42,7 +42,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "A minimal workspace minimap overlay for the Niri Wayland compositor";
     homepage = "https://github.com/alexandergknoll/nirimap";
     license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ ];
     mainProgram = "nirimap";
   };
 })
