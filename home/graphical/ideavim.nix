@@ -1,6 +1,9 @@
 { lib, config, ... }:
+let
+  inherit (lib.modules) mkIf;
+in
 {
-  xdg.configFile."ideavim/ideavimrc" = lib.mkIf config.graphical.enable {
+  xdg.configFile."ideavim/ideavimrc" = mkIf config.graphical.enable {
     text = ''
       set clipboard+=unnamedplus
 

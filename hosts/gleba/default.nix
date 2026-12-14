@@ -1,4 +1,8 @@
-{ lib, username, ... }: {
+{ lib, username, ... }:
+let
+  inherit (lib.options) mkForce;
+in
+{
   imports = [
     ../../modules/homelab
     ../../modules/tailscale.nix
@@ -28,7 +32,7 @@
 
   services.tailscale = {
     useRoutingFeatures = "both";
-    extraUpFlags = lib.mkForce [
+    extraUpFlags = mkForce [
       "--advertise-exit-node"
       "--advertise-routes=192.168.1.110/32"
     ];

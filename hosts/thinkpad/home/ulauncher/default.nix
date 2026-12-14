@@ -6,9 +6,10 @@
   ...
 }:
 let
-  system = pkgs.stdenv.hostPlatform.system;
+  inherit (pkgs.stdenv.hostPlatform) system;
+  inherit (config.lib.file) mkOutOfStoreSymlink;
+  inherit (lib.meta) getExe;
   ulauncher = inputs.ulauncher.packages.${system}.ulauncher6;
-  mkOutOfStoreSymlink = config.lib.file.mkOutOfStoreSymlink;
 in
 {
   home.packages = [ ulauncher ];
@@ -33,7 +34,7 @@ in
     Service = {
       Type = "dbus";
       BusName = "io.ulauncher.Ulauncher";
-      ExecStart = "${lib.getExe ulauncher} --daemon";
+      ExecStart = "${getExe ulauncher} --daemon";
       Restart = "on-failure";
       RestartSec = 1;
     };

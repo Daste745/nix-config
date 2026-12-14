@@ -6,7 +6,7 @@
   ...
 }:
 let
-  inherit (lib) getExe getExe';
+  inherit (lib.meta) getExe getExe';
   niriSessionExe = getExe' config.programs.niri.package "niri-session";
 in
 {

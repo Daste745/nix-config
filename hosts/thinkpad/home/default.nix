@@ -5,8 +5,8 @@
   ...
 }:
 let
-  system = pkgs.stdenv.hostPlatform.system;
-  customPkgs = inputs.packages.${system};
+  inherit (pkgs.stdenv.hostPlatform) system;
+  # customPkgs = inputs.packages.${system};
 in
 {
   home = {

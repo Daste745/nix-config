@@ -1,6 +1,9 @@
 { lib, config, ... }:
+let
+  inherit (lib.modules) mkIf;
+in
 {
-  programs.alacritty = lib.mkIf config.graphical.enable {
+  programs.alacritty = mkIf config.graphical.enable {
     enable = true;
     settings = {
       window.startup_mode = "Maximized";

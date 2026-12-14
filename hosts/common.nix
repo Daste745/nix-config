@@ -8,8 +8,9 @@
   ...
 }:
 let
-  assets = config.assets;
-  system = pkgs.stdenv.hostPlatform.system;
+  inherit (pkgs.stdenv.hostPlatform) system;
+  inherit (config) assets;
+  inherit (lib.attrsets) attrValues;
 in
 {
   imports = [
@@ -35,7 +36,7 @@ in
 
   users.users.${username} = {
     shell = pkgs.fish;
-    openssh.authorizedKeys.keys = (lib.attrValues assets.keys.user) ++ [ assets.keys.phone ];
+    openssh.authorizedKeys.keys = (attrValues assets.keys.user) ++ [ assets.keys.phone ];
   };
 
   home-manager = {

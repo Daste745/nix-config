@@ -8,15 +8,18 @@
 let
   cfg = config.modules.git;
   inherit (config.xdg) configHome;
+  inherit (lib.options) mkOption;
+  inherit (lib.attrsets) attrValues;
+  inherit (lib.strings) concatStringsSep;
   mkGitCommand = name: pkgs.writeShellScriptBin name (builtins.readFile ./commands/${name});
   email = "stefankar1000@gmail.com";
-  allUserSshKeys = lib.attrValues config.assets.keys.user;
+  allUserSshKeys = attrValues config.assets.keys.user;
   mkAllowedSigner = key: "${email} namespaces=\"git\" ${key}";
-  allowedSignersEntries = lib.map mkAllowedSigner allUserSshKeys;
+  allowedSignersEntries = map mkAllowedSigner allUserSshKeys;
 in
 {
   options.modules.git = {
-    signingKey = lib.mkOption {
+    signingKey = mkOption {
       type = lib.types.str;
       description = ''
         SSH key for signing commits with git.
@@ -77,7 +80,7 @@ in
       };
     };
 
-    home.file.".ssh/allowed_signers".text = lib.concatStringsSep "\n" allowedSignersEntries;
+    home.file.".ssh/allowed_signers".text = concatStringsSep "\n" allowedSignersEntries;
 
     home.packages = [
       (mkGitCommand "git-fixup")

@@ -4,6 +4,9 @@
   lib,
   ...
 }:
+let
+  inherit (lib.option) mkForce;
+in
 {
   home = {
     inherit username;
@@ -18,5 +21,5 @@
     ../../home
   ];
 
-  services.syncthing.enable = lib.mkForce false;
+  services.syncthing.enable = mkForce false;
 }

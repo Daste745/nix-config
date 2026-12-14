@@ -6,18 +6,21 @@
 }:
 let
   inherit (pkgs.stdenv.hostPlatform) isLinux;
+  inherit (lib.options) mkOption;
+  inherit (lib.modules) mkIf;
+  inherit (lib.attrsets) optionalAttrs;
   cfg = config.programs.ghostty;
 in
 {
   options.programs.ghostty = {
-    maximize = lib.mkOption {
+    maximize = mkOption {
       type = lib.types.bool;
       default = false;
     };
   };
 
   config = {
-    programs.ghostty = lib.mkIf config.graphical.enable {
+    programs.ghostty = mkIf config.graphical.enable {
       enable = true;
       # NOTE: Using `ghostty-bin` on MacOS
       package = if isLinux then pkgs.ghostty else pkgs.ghostty-bin;
@@ -31,7 +34,7 @@ in
         app-notifications = "no-clipboard-copy";
         shell-integration-features = "cursor,no-sudo,title,ssh-env,ssh-terminfo";
       }
-      // lib.optionalAttrs cfg.maximize {
+      // optionalAttrs cfg.maximize {
         maximize = true;
         # FIXME: Remove arbitrary window sizes once `maximize = true` works on MacOS
         window-height = 1000;

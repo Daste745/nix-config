@@ -13,9 +13,11 @@
   nixpkgs.config.allowUnfree = true;
 
   boot.loader = {
-    systemd-boot.enable = true;
-    systemd-boot.configurationLimit = 10;
-    systemd-boot.memtest86.enable = true;
+    systemd-boot = {
+      enable = true;
+      configurationLimit = 10;
+      memtest86.enable = true;
+    };
     efi.canTouchEfiVariables = true;
   };
 

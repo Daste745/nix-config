@@ -1,6 +1,7 @@
 { lib, pkgs, ... }:
 let
-  terminal = lib.getExe pkgs.ghostty;
+  inherit (lib.meta) getExe;
+  terminal = getExe pkgs.ghostty;
   terminalExec = command: "${terminal} -e ${command}";
   focusWindow = pkgs.writeShellScriptBin "focus-window" ''
     address=$1
@@ -57,7 +58,7 @@ in
           enable = true;
           update-active-window = true;
           icon-size = 16;
-          on-click-window = "${lib.getExe focusWindow} {address} {button}";
+          on-click-window = "${getExe focusWindow} {address} {button}";
         };
         show-special = true;
         special-visible-only = true;

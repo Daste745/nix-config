@@ -5,7 +5,8 @@
   ...
 }:
 let
-  system = pkgs.stdenv.hostPlatform.system;
+  inherit (pkgs.stdenv.hostPlatform) system;
+  inherit (lib.meta) getExe;
   package = inputs.packages.${system}.nirimap;
 in
 {
@@ -67,7 +68,7 @@ in
 
     Service = {
       Type = "simple";
-      ExecStart = lib.getExe package;
+      ExecStart = getExe package;
       Restart = "on-failure";
       RestartSec = 1;
     };

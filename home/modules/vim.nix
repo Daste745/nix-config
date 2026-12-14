@@ -1,12 +1,13 @@
 { config, pkgs, ... }:
 let
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
   inherit (config.xdg) stateHome;
 in
 {
   programs.vim = {
     enable = true;
     defaultEditor = true;
-    packageConfigurable = if pkgs.stdenv.hostPlatform.isDarwin then pkgs.vim-darwin else pkgs.vim-full;
+    packageConfigurable = if isDarwin then pkgs.vim-darwin else pkgs.vim-full;
     extraConfig = ''
       " Disable compatibility with vi
       set nocompatible

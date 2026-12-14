@@ -1,7 +1,10 @@
 { lib, ... }:
+let
+  inherit (lib.options) mkEnableOption;
+in
 {
   options.graphical = {
-    enable = lib.mkEnableOption "graphical environment modules";
+    enable = mkEnableOption "graphical environment modules";
   };
 
   imports = [

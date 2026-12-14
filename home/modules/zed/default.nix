@@ -6,13 +6,15 @@
 }:
 let
   inherit (pkgs.stdenv.hostPlatform) isLinux;
-  mkOutOfStoreSymlink = config.lib.file.mkOutOfStoreSymlink;
+  inherit (config.lib.file) mkOutOfStoreSymlink;
+  inherit (lib.lists) optionals;
+  inherit (lib.meta) getExe;
 in
 {
   config =
     let
       # `pkgs.zed-editor` only emits the `zeditor` binary, but we also add a `zed` alias
-      zeditorAlias = pkgs.writeShellScriptBin "zed" ''exec ${lib.getExe pkgs.zed-editor} "$@"'';
+      zeditorAlias = pkgs.writeShellScriptBin "zed" ''exec ${getExe pkgs.zed-editor} "$@"'';
       # Wrapper around `GIT_EDITOR="zed --wait"` to fix retained COMMIT_EDITMSG file contents bug
       # Opening a new file forces zed to load its contents from disk, mitigating the bug.
       # TODO)) Remove once https://github.com/zed-industries/zed/issues/29669 is fixed
@@ -45,7 +47,7 @@ in
     #        so non-desktop systems don't install any zed-related packages,
     #        and WSL can get the bare minimum to run zed from Windows
     {
-      home.packages = commonPackages ++ (lib.optionals isLinuxDesktop linuxDesktopPackages);
+      home.packages = commonPackages ++ (optionals isLinuxDesktop linuxDesktopPackages);
 
       xdg.configFile = {
         # FIXME)) ~/.nix-config shouldn't be hardcoded

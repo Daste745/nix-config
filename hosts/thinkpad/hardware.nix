@@ -4,6 +4,9 @@
   modulesPath,
   ...
 }:
+let
+  inherit (lib.options) mkDefault;
+in
 {
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
@@ -26,13 +29,13 @@
   # (the default) this is the recommended approach. When using systemd-networkd it's
   # still possible to use this option, but it's recommended to use it in conjunction
   # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
-  networking.useDHCP = lib.mkDefault true;
-  # networking.interfaces.enp2s0.useDHCP = lib.mkDefault true;
-  # networking.interfaces.wlp3s0.useDHCP = lib.mkDefault true;
+  networking.useDHCP = mkDefault true;
+  # networking.interfaces.enp2s0.useDHCP = mkDefault true;
+  # networking.interfaces.wlp3s0.useDHCP = mkDefault true;
 
-  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+  nixpkgs.hostPlatform = mkDefault "x86_64-linux";
   services.smartd.enable = true;
-  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.cpu.amd.updateMicrocode = mkDefault config.hardware.enableRedistributableFirmware;
   hardware.graphics.enable = true;
   hardware.bluetooth.enable = true;
 }

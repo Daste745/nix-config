@@ -1,6 +1,6 @@
 { pkgs, lib, ... }:
 let
-  inherit (lib) getExe;
+  inherit (lib.meta) getExe;
   lock = "${getExe pkgs.swaylock-effects} --daemonize --ignore-empty-password --grace 5 --grace-no-mouse --indicator --clock --fade-in 0.2";
   display = status: "${getExe pkgs.niri} msg action power-${status}-monitors";
   playerctl = command: "${getExe pkgs.playerctl} --all-players ${command}";
@@ -24,7 +24,7 @@ in
       }
     ];
     events = {
-      lock = lock;
+      inherit lock;
       unlock = display "on";
       before-sleep = "${display "off"}; ${playerctl "pause"}; ${lock}";
       after-resume = display "on";

@@ -7,16 +7,18 @@
   ...
 }:
 let
+  inherit (lib.options) mkEnableOption mkPackageOption;
+  inherit (lib.modules) mkIf;
   cfg = config.programs.mosh;
 in
 {
   options.programs.mosh = {
-    enable = lib.mkEnableOption "mosh";
-    package = lib.mkPackageOption pkgs "mosh" { };
+    enable = mkEnableOption "mosh";
+    package = mkPackageOption pkgs "mosh" { };
     # NOTE: `openFirewall` and `withUtempter` are not supported on Darwin
   };
 
-  config = lib.mkIf cfg.enable {
+  config = mkIf cfg.enable {
     environment.systemPackages = [ cfg.package ];
   };
 }

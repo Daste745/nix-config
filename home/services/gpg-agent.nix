@@ -1,10 +1,13 @@
 { config, lib, ... }:
 let
+  inherit (lib.options) mkOption;
+  inherit (lib.lists) optionals;
+  inherit (lib.strings) concatStringsSep;
   cfg = config.services.gpg-agent;
 in
 {
   options.services.gpg-agent = {
-    pinentryProgramPath = lib.mkOption {
+    pinentryProgramPath = mkOption {
       default = null;
       type = lib.types.nullOr lib.types.path;
       description = ''
@@ -17,10 +20,7 @@ in
 
   config =
     let
-      extraConfigParts = [
-        # Space for non-conditional config
-      ]
-      ++ lib.optionals (cfg.pinentryProgramPath != null) [
+      extraConfigParts = optionals (cfg.pinentryProgramPath != null) [
         "pinentry-program = ${cfg.pinentryProgramPath}\n"
       ];
     in
@@ -28,7 +28,7 @@ in
       services.gpg-agent = {
         enable = true;
         enableFishIntegration = true;
-        extraConfig = lib.concatStringsSep "\n" extraConfigParts;
+        extraConfig = concatStringsSep "\n" extraConfigParts;
       };
     };
 }

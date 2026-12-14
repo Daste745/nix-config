@@ -2,8 +2,8 @@
 select = ["all"]
 
 [[lint.overrides]]
-paths = ["modules/*"]
-# Keys like `services` or `settings` can be repeated to reduce indentation
+paths = ["*"]
+# Keys like `services`, `home`, `settings` can be repeated to reduce indentation
 ignore = ["repeated-keys"]
 
 [[lint.overrides]]
