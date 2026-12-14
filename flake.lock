@@ -35,21 +35,6 @@
         "type": "github"
       }
     },
-    "crane_2": {
-      "locked": {
-        "lastModified": 1796168165,
-        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
-        "owner": "ipetkov",
-        "repo": "crane",
-        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
-        "type": "github"
-      },
-      "original": {
-        "owner": "ipetkov",
-        "repo": "crane",
-        "type": "github"
-      }
-    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -236,18 +221,17 @@
     },
     "nib_2": {
       "inputs": {
-        "crane": "crane_2",
         "fenix": "fenix_2",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1797205599,
-        "narHash": "sha256-b10u3FNT+rNQSt35cJGTMqf2yaAiOelxrqcbSJlhG5c=",
+        "lastModified": 1797242570,
+        "narHash": "sha256-xWyYm0+wrT8sLPLjBPy+1Ezr1xOA1fzJAnqj63KHu2E=",
         "owner": "manic-systems",
         "repo": "nib",
-        "rev": "4253875aba6cc162591b6f894ef32d7ddcff95cb",
+        "rev": "23d4016e826ee0fad2e29a2e5c285e53caf18db0",
         "type": "github"
       },
       "original": {
