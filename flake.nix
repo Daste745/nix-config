@@ -31,6 +31,7 @@
     dix-tui = {
       url = "github:daste745/dix-tui";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nib.follows = "nib";
     };
 
     # NixOS
