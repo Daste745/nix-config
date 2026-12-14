@@ -1,0 +1,7 @@
+[lint]
+select = ["all"]
+
+[[lint.overrides]]
+paths = ["templates/dev-shell/flake.nix"]
+# Template `packages = with pkgs; [ ];`, so it's okay
+ignore = ["unused-with"]
