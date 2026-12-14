@@ -9,15 +9,15 @@ let
   servicesByCategory = lib.groupBy (service: service.category) services;
   # Create a monitor site entry
   monitorSite =
-    cfg:
+    site:
     let
-      url = "${cfg.protocol}://${cfg.url}";
+      url = "${site.protocol}://${site.url}";
     in
     {
-      inherit (cfg) title icon;
+      inherit (site) title icon;
       inherit url;
       check-url = url;
-      allow-insecure = cfg.check.allow-insecure;
+      allow-insecure = site.check.allow-insecure;
     };
   # Map all service dashboard configs to `monitor` widgets, grouped by category
   serviceMonitors = lib.mapAttrsToList (category: services: {
