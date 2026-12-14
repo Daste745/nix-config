@@ -4,6 +4,9 @@
   lib,
   ...
 }:
+let
+  inherit (lib.modules) mkForce;
+in
 {
   home = {
     inherit username;
@@ -18,7 +21,5 @@
     ../../home
   ];
 
-  # FIXME)) `lib.options.mkForce` doesn't exist in HM's `lib`
-  #         `inherit (lib.options) mkForce` and `inherit (lib) mkForce` also don't work
-  services.syncthing.enable = lib.mkForce false;
+  services.syncthing.enable = mkForce false;
 }

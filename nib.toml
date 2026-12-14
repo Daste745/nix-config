@@ -22,9 +22,3 @@ paths = ["hosts/**/hardware.nix"]
 # `error: attribute 'mkForce' missing`
 # Using `lib.mkDefault` or `lib.modules.mkDefault` works fine
 ignore = ["unqualified-lib-function"]
-
-[[lint.overrides]]
-paths = ["hosts/gleba/home.nix"]
-# Similar case as `hardware.nix`
-# See FIXME in `hosts/gleba/home.nix`
-ignore = ["unqualified-lib-function"]
