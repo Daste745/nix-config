@@ -1,6 +1,9 @@
 { lib, ... }:
+let
+  inherit (lib.options) mkOption;
+in
 {
-  options.assets = lib.mkOption {
+  options.assets = mkOption {
     type = lib.types.raw;
     readOnly = true;
   };
