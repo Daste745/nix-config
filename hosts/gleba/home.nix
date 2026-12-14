@@ -4,9 +4,6 @@
   lib,
   ...
 }:
-let
-  inherit (lib.options) mkForce;
-in
 {
   home = {
     inherit username;
@@ -21,5 +18,7 @@ in
     ../../home
   ];
 
-  services.syncthing.enable = mkForce false;
+  # FIXME)) `lib.options.mkForce` doesn't exist in HM's `lib`
+  #         `inherit (lib.options) mkForce` and `inherit (lib) mkForce` also don't work
+  services.syncthing.enable = lib.mkForce false;
 }
