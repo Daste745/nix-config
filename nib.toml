@@ -15,10 +15,3 @@ ignore = ["unused-with"]
 paths = ["secrets/secrets.nix"]
 # `secrets.nix` is only used when running the agenix CLI
 ignore = ["unimported-file"]
-
-[[lint.overrides]]
-paths = ["hosts/**/hardware.nix"]
-# When using `inherit (lib.modules) mkDefault`, eval throws:
-# `error: attribute 'mkForce' missing`
-# Using `lib.mkDefault` or `lib.modules.mkDefault` works fine
-ignore = ["unqualified-lib-function"]
