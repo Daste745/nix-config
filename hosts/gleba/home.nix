@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (lib.option) mkForce;
+  inherit (lib.options) mkForce;
 in
 {
   home = {

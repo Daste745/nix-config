@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (lib.options) mkDefault;
+  inherit (lib) mkDefault;
 in
 {
   imports = [
