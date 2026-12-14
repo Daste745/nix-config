@@ -6,22 +6,19 @@
   outputs =
     { nixpkgs, ... }:
     let
+      inherit (nixpkgs.lib) genAttrs;
       systems = [
         "aarch64-darwin"
         "aarch64-linux"
         "x86_64-linux"
       ];
-      eachSystem = f: nixpkgs.lib.genAttrs systems (system: f (import nixpkgs { inherit system; }));
+      pkgsFor = system: nixpkgs.legacyPackages.${system};
+      eachSystem = f: genAttrs systems (system: f (pkgsFor system));
     in
     {
       devShells = eachSystem (pkgs: {
         default = pkgs.mkShell {
-          packages = with pkgs; [
-
-          ];
-          shellHook = ''
-
-          '';
+          packages = with pkgs; [ ];
         };
       });
     };
