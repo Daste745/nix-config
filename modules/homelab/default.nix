@@ -1,47 +1,50 @@
 { lib, ... }:
+let
+  inherit (lib.options) mkOption;
+in
 {
   options.homelab = {
     # NOTE: `services.<name>` is reserved to service-defined options
-    dashboard.services = lib.mkOption {
+    dashboard.services = mkOption {
       default = { };
       type = lib.types.attrsOf (
         lib.types.submodule {
           options = {
-            title = lib.mkOption {
+            title = mkOption {
               type = lib.types.str;
               description = "Dashboard title";
               example = "Immich";
             };
-            description = lib.mkOption {
+            description = mkOption {
               type = lib.types.nullOr lib.types.str;
               default = null;
               description = "Dashboard description";
               example = "Photo library";
             };
-            category = lib.mkOption {
+            category = mkOption {
               type = lib.types.str;
               description = "Dashboard category";
               example = "Media";
             };
-            icon = lib.mkOption {
+            icon = mkOption {
               type = lib.types.nullOr lib.types.str;
               default = null;
               description = "Dashboard icon";
               example = "di:immich";
             };
-            url = lib.mkOption {
+            url = mkOption {
               type = lib.types.str;
               description = "Service URL";
               example = "immich.domain.com";
             };
-            protocol = lib.mkOption {
+            protocol = mkOption {
               type = lib.types.str;
               default = "https";
               description = "Service protocol";
               example = "https";
             };
             check = {
-              allow-insecure = lib.mkOption {
+              allow-insecure = mkOption {
                 type = lib.types.bool;
                 default = false;
                 description = "Whether to ignore invalid/self-signed certificates";

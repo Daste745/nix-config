@@ -5,14 +5,16 @@
   ...
 }:
 let
+  inherit (lib.modules) mkIf;
+  inherit (lib.options) mkEnableOption;
   cfg = config.homelab.proxy;
 in
 {
   options.homelab.proxy = {
-    enable = lib.mkEnableOption "proxy";
+    enable = mkEnableOption "proxy";
   };
 
-  config = lib.mkIf cfg.enable {
+  config = mkIf cfg.enable {
     services.caddy = {
       enable = true;
       email = "stefankar1000@gmail.com";

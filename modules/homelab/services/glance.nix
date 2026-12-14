@@ -1,12 +1,17 @@
 { config, lib, ... }:
 let
+  inherit (lib.modules) mkIf;
+  inherit (lib.options) mkEnableOption;
+  inherit (lib.lists) groupBy;
+  inherit (lib.attrsets) attrValues mapAttrsToList;
+
   name = "glance";
   cfg = config.homelab.services.${name};
   domain = "kdng.net";
 
-  services = lib.attrValues config.homelab.dashboard.services;
+  services = attrValues config.homelab.dashboard.services;
   # TODO)) Declare order of categories
-  servicesByCategory = lib.groupBy (service: service.category) services;
+  servicesByCategory = groupBy (service: service.category) services;
   # Create a monitor site entry
   monitorSite =
     site:
@@ -17,22 +22,22 @@ let
       inherit (site) title icon;
       inherit url;
       check-url = url;
-      allow-insecure = site.check.allow-insecure;
+      inherit (site.check) allow-insecure;
     };
   # Map all service dashboard configs to `monitor` widgets, grouped by category
-  serviceMonitors = lib.mapAttrsToList (category: categoryServices: {
+  serviceMonitors = mapAttrsToList (category: categoryServices: {
     type = "monitor";
     cache = "1m";
     title = category;
-    sites = lib.map monitorSite categoryServices;
+    sites = map monitorSite categoryServices;
   }) servicesByCategory;
 in
 {
   options.homelab.services.glance = {
-    enable = lib.mkEnableOption "glance";
+    enable = mkEnableOption "glance";
   };
 
-  config = lib.mkIf cfg.enable {
+  config = mkIf cfg.enable {
     services.glance = {
       enable = true;
       # https://github.com/glanceapp/glance/blob/main/docs/configuration.md#branding

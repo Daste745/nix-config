@@ -2,6 +2,11 @@
 select = ["all"]
 
 [[lint.overrides]]
+paths = ["modules/*"]
+# Keys like `services` or `settings` can be repeated to reduce indentation
+ignore = ["repeated-keys"]
+
+[[lint.overrides]]
 paths = ["templates/dev-shell/flake.nix"]
 # Template `packages = with pkgs; [ ];`, so it's okay
 ignore = ["unused-with"]

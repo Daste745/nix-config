@@ -4,16 +4,18 @@
   ...
 }:
 let
+  inherit (lib.modules) mkIf;
+  inherit (lib.options) mkEnableOption;
   name = "victorialogs";
   cfg = config.homelab.services.${name};
   domain = "logs.kdng.net";
 in
 {
   options.homelab.services.${name} = {
-    enable = lib.mkEnableOption name;
+    enable = mkEnableOption name;
   };
 
-  config = lib.mkIf cfg.enable {
+  config = mkIf cfg.enable {
     homelab.dashboard.services.${name} = {
       url = domain;
       title = "VictoriaLogs";
