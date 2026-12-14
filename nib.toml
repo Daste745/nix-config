@@ -5,3 +5,8 @@ select = ["all"]
 paths = ["templates/dev-shell/flake.nix"]
 # Template `packages = with pkgs; [ ];`, so it's okay
 ignore = ["unused-with"]
+
+[[lint.overrides]]
+paths = ["secrets/secrets.nix"]
+# `secrets.nix` is only used when running the agenix CLI
+ignore = ["unimported-file"]
