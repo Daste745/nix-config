@@ -20,11 +20,11 @@ let
       allow-insecure = site.check.allow-insecure;
     };
   # Map all service dashboard configs to `monitor` widgets, grouped by category
-  serviceMonitors = lib.mapAttrsToList (category: services: {
+  serviceMonitors = lib.mapAttrsToList (category: categoryServices: {
     type = "monitor";
     cache = "1m";
     title = category;
-    sites = lib.map monitorSite services;
+    sites = lib.map monitorSite categoryServices;
   }) servicesByCategory;
 in
 {
