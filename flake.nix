@@ -110,6 +110,9 @@
         review = pkgs.mkShell {
           packages = [ pkgs.nixpkgs-reviewFull ];
         };
+        ci = pkgs.mkShell {
+          packages = [ inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+        };
       });
 
       apps."x86_64-linux" = {
