@@ -51,11 +51,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797209433,
-        "narHash": "sha256-PV5XtoMqE3dWpJ2va3o6qffaPm2ip1U6TzVDW52u9fo=",
+        "lastModified": 1797465332,
+        "narHash": "sha256-Nh2LDAUEQ9CZjyv9JAoNCM1NRmpoh4MgJguFXhvDbSo=",
         "owner": "daste745",
         "repo": "dix-tui",
-        "rev": "f351890b9116be38eb7e05820ab5e431b038f15a",
+        "rev": "7ecf375c73bf4146fc4ed4e08e67884c41dcc448",
         "type": "github"
       },
       "original": {
