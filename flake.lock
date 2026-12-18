@@ -51,11 +51,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797465332,
-        "narHash": "sha256-Nh2LDAUEQ9CZjyv9JAoNCM1NRmpoh4MgJguFXhvDbSo=",
+        "lastModified": 1797505548,
+        "narHash": "sha256-S6PXVC2F3IS83cwYEumgw+3yxlUaY/GbQThr2EiCiyc=",
         "owner": "daste745",
         "repo": "dix-tui",
-        "rev": "7ecf375c73bf4146fc4ed4e08e67884c41dcc448",
+        "rev": "d5b4841419c67fe85f56d97c261a85515b34f6f4",
         "type": "github"
       },
       "original": {
@@ -168,11 +168,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797259162,
-        "narHash": "sha256-AeDKL+IXK1RG6pwOpKAuWwmRaJpqEbEhrsQ1fa2j9UI=",
+        "lastModified": 1797540559,
+        "narHash": "sha256-JscPs5MdNpqWLRn67b/zvvhkRn2b5ndTAkOsg6F0l4c=",
         "owner": "manic-systems",
         "repo": "nib",
-        "rev": "763e0d3051092dfe26f9acca4ad96f1053b4b23d",
+        "rev": "f125d9b480c4eed05818b0d46ac0b846a9c6dccc",
         "type": "github"
       },
       "original": {
