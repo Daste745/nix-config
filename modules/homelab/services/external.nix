@@ -83,12 +83,6 @@
       url = "jellyfin.kdng.net";
       category = "Media";
     };
-    kavita = {
-      title = "Kavita";
-      icon = "di:kavita";
-      url = "kavita.kdng.net";
-      category = "Media";
-    };
     slskd = {
       title = "slskd";
       icon = "di:slskd";
