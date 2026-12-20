@@ -117,18 +117,6 @@
     enableFishIntegration = true;
   };
 
-  programs.direnv = {
-    enable = true;
-    config = {
-      global = {
-        load_dotenv = false;
-        strict_env = true;
-        hide_env_diff = false;
-      };
-    };
-    nix-direnv.enable = true;
-  };
-
   programs.fzf = {
     enable = true;
     enableFishIntegration = true;

@@ -19,6 +19,7 @@
       };
       git_commit.tag_disabled = false;
       git_metrics.disabled = false;
+      # NOTE: Doesn't work with `cade` and the direnv shim
       direnv = {
         disabled = false;
         allowed_msg = "🟢";

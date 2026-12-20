@@ -7,6 +7,7 @@ let
     nix-darwin
     home-manager
     agenix
+    cade
     ;
 
   mkCommonModules = hostname: [
@@ -27,6 +28,7 @@ in
       modules = [
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default
+        cade.nixosModules.default
       ]
       ++ (mkCommonModules hostname)
       ++ extraModules;
@@ -42,6 +44,7 @@ in
       modules = [
         home-manager.darwinModules.home-manager
         agenix.darwinModules.default
+        cade.darwinModules.default
       ]
       ++ (import ./darwin/modules/module-list.nix)
       ++ (mkCommonModules hostname)

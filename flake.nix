@@ -28,6 +28,10 @@
       url = "github:manic-systems/nib";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    cade = {
+      url = "github:manic-systems/cade";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     dix-tui = {
       url = "github:daste745/dix-tui";
       inputs.nixpkgs.follows = "nixpkgs";
