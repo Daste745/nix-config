@@ -83,6 +83,19 @@ pkgs.linkFarm "grafana-dashboards" [
     '';
   }
   {
+    name = "caddy-hosts.json";
+    # HACK: Replace `${DS_PROMETHEUS}` placeholders with `victoriametrics`
+    path = pkgs.runCommand "caddy-hosts.json" { } ''
+      sed -E 's/\$\{DS_[A-Z0-9_]+\}/victoriametrics/g' ${
+        grafanaDashboard {
+          id = 24146;
+          rev = 1;
+          hash = "sha256-vw/O3bNKQ0tJwhsZKYvkMU6jeqkG+sfCtA7YT0vp3YY=";
+        }
+      } > $out
+    '';
+  }
+  {
     name = "ssh.json";
     path = ./ssh.json;
   }
