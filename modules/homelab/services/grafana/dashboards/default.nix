@@ -40,17 +40,42 @@ pkgs.linkFarm "grafana-dashboards" [
   }
   {
     name = "nut.json";
-    # TODO)) Fix "Input Voltage", "Power", "Power [1m]", "Battery Voltage [1m]" and "Input Voltage [1m]"
-    # HACK: Replace hardcoded `prometheus` datasource uid with `victoriametrics`
     path = pkgs.runCommand "nut.json" { nativeBuildInputs = [ pkgs.jq ]; } ''
-      jq '(.. | objects | select(.type? == "prometheus" and has("uid")) | .uid) = "victoriametrics"
-          | .id = null' ${
-            grafanaDashboard {
-              id = 19308;
-              rev = 4;
-              hash = "sha256-t6dXRo3EWWvYZosS9VmkC/oPGoEkUNDB4DHeBAW2/AQ=";
-            }
-          } > $out
+      jq '
+        def panel($title): .panels[] | select(.title == $title);
+        def query($legend): .targets[] | select(.legendFormat == $legend);
+
+        # Replace hardcoded `prometheus` datasource uid with `victoriametrics`
+        (.. | objects | select(.type? == "prometheus" and has("uid")) | .uid) = "victoriametrics"
+        | .id = null
+
+        # Not reported by the UPS: battery.voltage, battery.charge.warning
+        | del(panel("Battery Voltage [$smoothing_interval]"))
+        | del(panel("Battery Charge [$smoothing_interval]") | query("{{ups}} warning"))
+
+        # Input Voltage -> Output Voltage, graph moved into the free slot
+        | panel("Input Voltage [$smoothing_interval]").gridPos |= (.x = 12 | .y = 19)
+        | (panel("Input Voltage", "Input Voltage [$smoothing_interval]")) |= (
+            .targets[0].expr |= sub("input_voltage"; "output_voltage")
+            | .title |= sub("Input"; "Output"))
+
+        # Use watts reported from the UPS instead of nominal * load
+        | panel("Power") |= (
+            .fieldConfig.defaults.max = 330
+            | .targets[0].expr = "network_ups_tools_ups_realpower{ups=\"$ups\"}")
+        | panel("Power [$smoothing_interval]").targets[0].expr =
+            "avg_over_time(network_ups_tools_ups_realpower{ups=\"$ups\"}[$smoothing_interval])"
+
+        # Status Change: respect the UPS selector
+        | panel("Status Change").targets[0].expr =
+            "network_ups_tools_ups_status{ups=\"$ups\", flag=~\"OL|OB|LB\"}"
+      ' ${
+        grafanaDashboard {
+          id = 19308;
+          rev = 4;
+          hash = "sha256-t6dXRo3EWWvYZosS9VmkC/oPGoEkUNDB4DHeBAW2/AQ=";
+        }
+      } > $out
     '';
   }
   {

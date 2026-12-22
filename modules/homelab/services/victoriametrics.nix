@@ -74,7 +74,7 @@ in
             static_configs = [
               {
                 targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.nut.port}" ];
-                labels.instance = "ups-eaton3s550";
+                labels.ups = "ups-eaton3s550";
               }
             ];
           }
@@ -165,11 +165,9 @@ in
       nutVariables = [
         "battery.charge"
         "battery.charge.low"
-        "battery.charge.warning"
         "battery.runtime"
         "output.voltage"
         "ups.load"
-        "ups.power.nominal"
         "ups.realpower"
         "ups.status"
         "ups.beeper.status"
