@@ -211,11 +211,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797540559,
-        "narHash": "sha256-JscPs5MdNpqWLRn67b/zvvhkRn2b5ndTAkOsg6F0l4c=",
+        "lastModified": 1798294389,
+        "narHash": "sha256-JU0YK2/LzWKWP1ZMV7/Qi8eQq60OneTx5xIaQsUI37I=",
         "owner": "manic-systems",
         "repo": "nib",
-        "rev": "f125d9b480c4eed05818b0d46ac0b846a9c6dccc",
+        "rev": "63c374432dd0dfe493ff9b2ed97cf61f57d243c0",
         "type": "github"
       },
       "original": {
