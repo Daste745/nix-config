@@ -35,6 +35,9 @@
     extraConfig = ''
       set -g renumber-windows on
 
+      # Pass OSC 8 hyperlinks to the terminal
+      set -as terminal-features ',*:hyperlinks'
+
       # Open splits in the current pane's directory
       bind \\ split-window -h -c "#{pane_current_path}"
       bind | split-window -v -c "#{pane_current_path}"
