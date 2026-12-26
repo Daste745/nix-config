@@ -25,6 +25,7 @@ in
   environment.systemPackages = with pkgs; [
     git
     inputs.agenix.packages.${system}.default
+    inputs.nup.packages.${system}.default
     inputs.dix-tui.packages.${system}.default
   ];
 

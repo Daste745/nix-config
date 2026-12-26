@@ -315,6 +315,26 @@
         "type": "github"
       }
     },
+    "nup": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798326507,
+        "narHash": "sha256-zKnGw86ArlPgfDyRL6WO6f65bmS0SawD3qeOzjhBYdY=",
+        "owner": "daste745",
+        "repo": "nup",
+        "rev": "91477b17f9db66b2960b9c0101ab221a4112b043",
+        "type": "github"
+      },
+      "original": {
+        "owner": "daste745",
+        "repo": "nup",
+        "type": "github"
+      }
+    },
     "rom": {
       "inputs": {
         "nixpkgs": [
@@ -349,6 +369,7 @@
         "nix-index-database": "nix-index-database",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
+        "nup": "nup",
         "rom": "rom",
         "ulauncher": "ulauncher",
         "zen-browser": "zen-browser"
