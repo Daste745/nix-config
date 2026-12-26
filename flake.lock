@@ -322,11 +322,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798326507,
-        "narHash": "sha256-zKnGw86ArlPgfDyRL6WO6f65bmS0SawD3qeOzjhBYdY=",
+        "lastModified": 1798327771,
+        "narHash": "sha256-WlOC1BJhqhN4v+8KpjgbSkJ2Q5+frZKiXQEq3nWRs3k=",
         "owner": "daste745",
         "repo": "nup",
-        "rev": "91477b17f9db66b2960b9c0101ab221a4112b043",
+        "rev": "1e30c90805b61ce6f500a64278939d9463f03a3f",
         "type": "github"
       },
       "original": {
