@@ -31,6 +31,7 @@ in
   config = {
     programs.git = {
       enable = true;
+      package = pkgs.gitMinimal;
       includes = [
         # TODO)) Remove this include once migrated to ~/.config/git/user-config on all machines
         { path = "~/.user.gitconfig"; }
