@@ -32,6 +32,8 @@ in
   programs.fish.enable = true;
   environment.shells = [ pkgs.fish ];
 
+  programs.nano.enable = false;
+
   time.timeZone = "Europe/Warsaw";
 
   networking.hostName = hostname;
