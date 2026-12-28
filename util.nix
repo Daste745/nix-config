@@ -29,6 +29,7 @@ in
         home-manager.nixosModules.home-manager
         agenix.nixosModules.default
         cade.nixosModules.default
+        ./hosts/common-nixos.nix
       ]
       ++ (mkCommonModules hostname)
       ++ extraModules;
@@ -45,6 +46,7 @@ in
         home-manager.darwinModules.home-manager
         agenix.darwinModules.default
         cade.darwinModules.default
+        ./hosts/common-darwin.nix
       ]
       ++ (import ./darwin/modules/module-list.nix)
       ++ (mkCommonModules hostname)
