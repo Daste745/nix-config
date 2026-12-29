@@ -12,7 +12,7 @@ in
     curl
     xh
     htop
-    fastfetch
+    microfetch
     dust
     fzf
     jq
