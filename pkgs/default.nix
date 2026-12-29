@@ -6,7 +6,6 @@ let
     "aarch64-darwin"
   ];
   mkPackages = pkgs: {
-    check-flake-updates = pkgs.callPackage ./check-flake-updates.nix { };
     nirimap = pkgs.callPackage ./nirimap.nix { };
   };
 in

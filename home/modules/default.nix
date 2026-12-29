@@ -1,7 +1,6 @@
 { inputs, pkgs, ... }:
 let
   inherit (pkgs.stdenv.hostPlatform) system;
-  customPkgs = inputs.packages.${system};
 in
 {
   home.packages = with pkgs; [
@@ -32,7 +31,6 @@ in
     nix-tree
     comma
     dix
-    customPkgs.check-flake-updates
   ];
 
   programs.home-manager.enable = true;
