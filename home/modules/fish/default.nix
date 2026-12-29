@@ -111,14 +111,4 @@
       __ssh_agent_after_start &> /dev/null
     '';
   };
-
-  programs.zoxide = {
-    enable = true;
-    enableFishIntegration = true;
-  };
-
-  programs.fzf = {
-    enable = true;
-    enableFishIntegration = true;
-  };
 }

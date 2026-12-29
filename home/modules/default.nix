@@ -37,6 +37,8 @@ in
 
   programs.home-manager.enable = true;
 
+  programs.zoxide.enable = true;
+  programs.fzf.enable = true;
   programs.nix-index.enable = true;
 
   imports = [
