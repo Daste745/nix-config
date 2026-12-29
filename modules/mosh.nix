@@ -1,5 +1,0 @@
-{
-  programs.mosh = {
-    enable = true;
-  };
-}

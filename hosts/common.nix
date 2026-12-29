@@ -16,7 +16,6 @@ in
   imports = [
     ../modules/nh.nix
     ../modules/cade.nix
-    ../modules/mosh.nix
     ../modules/ssh.nix
   ];
 
