@@ -15,7 +15,6 @@ in
     dust
     fzf
     jq
-    gnupg
     tokei
     ripgrep
     hyperfine
