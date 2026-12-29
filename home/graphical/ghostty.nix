@@ -24,7 +24,6 @@ in
       enable = true;
       # NOTE: Using `ghostty-bin` on MacOS
       package = if isLinux then pkgs.ghostty else pkgs.ghostty-bin;
-      enableFishIntegration = true;
       settings = {
         theme = "Afterglow";
         font-family = "Maple Mono";

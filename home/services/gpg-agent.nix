@@ -27,7 +27,6 @@ in
     {
       services.gpg-agent = {
         enable = true;
-        enableFishIntegration = true;
         extraConfig = concatStringsSep "\n" extraConfigParts;
       };
     };
