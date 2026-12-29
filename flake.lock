@@ -28,11 +28,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798017362,
-        "narHash": "sha256-as1rWuUWazYZ3j2KMenybq2WhAbW8rTuloSJ7vIj8I0=",
+        "lastModified": 1798577082,
+        "narHash": "sha256-67hSKwANfEotFOTl3FLE88y6vBIT9AFq2qXV1mwdk4Q=",
         "owner": "manic-systems",
         "repo": "cade",
-        "rev": "52dfcdb496a54331feaf6bbd6d51a21a907a2d43",
+        "rev": "95ff8ddec24ddcab1f390ddbd855b0be267b6636",
         "type": "github"
       },
       "original": {
@@ -211,11 +211,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798296505,
-        "narHash": "sha256-eyqIrHWf6j3uacTvG+H4qMEK+w+AE1imJaZffVfuagw=",
+        "lastModified": 1798569778,
+        "narHash": "sha256-DGjKdBecDTS30nb7tbRZsNtIOZSAi0E75ICd7hSbJvk=",
         "owner": "manic-systems",
         "repo": "nib",
-        "rev": "9d0c986f5d7d4f8943df9d307fe709453611759d",
+        "rev": "40ff5aa02bc99da986bdfddbb3b9435e524523cf",
         "type": "github"
       },
       "original": {
