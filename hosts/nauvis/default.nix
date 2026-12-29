@@ -10,6 +10,7 @@ in
 {
   imports = [
     ../../modules/lix.nix
+    ../../modules/podman.nix
     ../../modules/tailscale.nix
   ];
 
@@ -28,16 +29,11 @@ in
 
   users.users.${username} = {
     isNormalUser = true;
-    extraGroups = [
-      "wheel"
-      "docker"
-    ];
+    extraGroups = [ "wheel" ];
     home = "/home/${username}";
   };
 
   home-manager.users.${username} = ./home.nix;
 
   programs.nix-ld.enable = true;
-
-  virtualisation.docker.enable = true;
 }
