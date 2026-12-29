@@ -211,6 +211,13 @@
         "source.fixAll.eslint": true,
       },
     },
+    "Nix": {
+      "language_servers": ["!nixd", "nil", "..."],
+      "formatter": "language_server",
+      "inlay_hints": {
+        "enabled": true,
+      },
+    },
     "Rust": {
       "formatter": "language_server",
       "inlay_hints": {
@@ -272,16 +279,22 @@
       },
     },
     "nil": {
-      "initialization_options": {
-        "nix": {
-          "flake": {
-            "autoArchive": true,
-          },
-        },
-        "formatting": {
-          "command": ["nixfmt"],
-        },
+      // HACK: Using `nib` as the binary before the nib extension is available
+      "binary": {
+        "path": "nib",
+        "arguments": ["lsp"],
       },
+      // Actual `nil` options:
+      // "initialization_options": {
+      //   "nix": {
+      //     "flake": {
+      //       "autoArchive": true,
+      //     },
+      //   },
+      //   "formatting": {
+      //     "command": ["nixfmt"],
+      //   },
+      // },
     },
   },
 }

@@ -20,8 +20,6 @@ in
     ripgrep
     hyperfine
     xdg-utils
-    nixd
-    nil
     inputs.nib.packages.${system}.default
     nixfmt
     nixfmt-tree

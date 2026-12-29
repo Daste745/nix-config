@@ -1,3 +1,5 @@
+#:schema https://raw.githubusercontent.com/manic-systems/nib/main/nib.schema.json
+
 [lint]
 select = ["all"]
 
@@ -15,3 +17,6 @@ ignore = ["unused-with"]
 paths = ["secrets/secrets.nix"]
 # `secrets.nix` is only used when running the agenix CLI
 ignore = ["unimported-file"]
+
+[hints]
+binding-names-min-lines = 10
