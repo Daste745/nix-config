@@ -1,14 +1,13 @@
-inputs:
+inputs@{
+  nixpkgs,
+  nix-darwin,
+  home-manager,
+  agenix,
+  cade,
+  ...
+}:
 let
   username = "stefan";
-
-  inherit (inputs)
-    nixpkgs
-    nix-darwin
-    home-manager
-    agenix
-    cade
-    ;
 
   mkCommonModules = hostname: [
     ./assets
