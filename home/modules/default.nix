@@ -11,7 +11,6 @@ in
     wget
     curl
     xh
-    htop
     microfetch
     dust
     fzf
