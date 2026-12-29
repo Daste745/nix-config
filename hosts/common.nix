@@ -33,6 +33,7 @@ in
   environment.shells = [ pkgs.fish ];
 
   programs.nano.enable = false;
+  programs.command-not-found.enable = false;
 
   time.timeZone = "Europe/Warsaw";
 
